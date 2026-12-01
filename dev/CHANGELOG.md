@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.4.0](https://github.com/piyyy314/adk-js/compare/devtools-v0.3.0...devtools-v0.4.0) (2026-12-01)
+
+
+### Features
+
+* **cli:** add explicit confirm labels and agent name validation in cli_create ([3a5cef7](https://github.com/piyyy314/adk-js/commit/3a5cef714caff769e2d15f46d7b4c7dc5f4a00d3))
+* **cli:** handle interactive exit commands case-insensitively and support quit ([9d527f7](https://github.com/piyyy314/adk-js/commit/9d527f711e905961b25dfd0fb9225b13463b22ce))
+
+
+### Bug Fixes
+
+* **build:** copy browser assets with portable fs API ([3bc7320](https://github.com/piyyy314/adk-js/commit/3bc7320d2cdac549236aa73a138c9829670cd857))
+* **cli:** enforce and test agent name validation ([#277](https://github.com/piyyy314/adk-js/issues/277)) ([07620ba](https://github.com/piyyy314/adk-js/commit/07620baaca2c0783baf6d27e0682bba464575db2))
+* **cli:** handle async failures and shell startup safely ([aed642d](https://github.com/piyyy314/adk-js/commit/aed642d71887f221eb5db0949764b1e292a367f6))
+* **cli:** handle async failures and shell startup safely ([5edbf60](https://github.com/piyyy314/adk-js/commit/5edbf6058091413f04b67f9e6cf6c19cc647e053))
+* **cli:** handle async failures and shell startup safely ([568d196](https://github.com/piyyy314/adk-js/commit/568d196cba408c14b58f1ddb617602eccc3d0881))
+* **cli:** prompt for missing GCP deploy settings safely ([#273](https://github.com/piyyy314/adk-js/issues/273)) ([1570751](https://github.com/piyyy314/adk-js/commit/15707515077a963304755cdd96b00f865e2bb4f7))
+* **cli:** reject whitespace-only Google API keys ([#274](https://github.com/piyyy314/adk-js/issues/274)) ([473aeba](https://github.com/piyyy314/adk-js/commit/473aeba63883847afbcb5cfa37936f918d5873ee))
+* **test:** improve server startup failure diagnostics ([d880007](https://github.com/piyyy314/adk-js/commit/d8800074341efd1d6568a4d8f2736997d2e11d93))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @google/adk bumped from ^0.3.0 to ^0.4.0
+
 ## [0.3.0](https://github.com/piyyy314/adk-js/compare/devtools-v0.2.8...devtools-v0.3.0) (2026-08-10)
 
 
