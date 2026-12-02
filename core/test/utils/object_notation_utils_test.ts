@@ -20,16 +20,18 @@ describe('toCamelCase', () => {
     });
   });
 
-  it('preserves keys when specified', () => {
+  it('preserves keys when specified as an array or Set', () => {
     const obj = {
       snake_case: {another_snake_case: 'value'},
       another_key: 'another_value',
     };
 
-    expect(toCamelCase(obj, ['snake_case'])).toEqual({
+    const expected = {
       snakeCase: {another_snake_case: 'value'},
       anotherKey: 'another_value',
-    });
+    };
+    expect(toCamelCase(obj, ['snake_case'])).toEqual(expected);
+    expect(toCamelCase(obj, new Set(['snake_case']))).toEqual(expected);
   });
 
   it('handles nested objects', () => {
@@ -88,7 +90,7 @@ describe('toSnakeCase', () => {
     });
   });
 
-  it('preserves keys when specified', () => {
+  it('preserves keys when specified as an array or Set', () => {
     const obj = {
       camelCase: {
         anotherCamelCase: 'anotherCamelCase',
@@ -96,12 +98,14 @@ describe('toSnakeCase', () => {
       anotherKey: 'another_value',
     };
 
-    expect(toSnakeCase(obj, ['camelCase'])).toEqual({
+    const expected = {
       camel_case: {
         anotherCamelCase: 'anotherCamelCase',
       },
       another_key: 'another_value',
-    });
+    };
+    expect(toSnakeCase(obj, ['camelCase'])).toEqual(expected);
+    expect(toSnakeCase(obj, new Set(['camelCase']))).toEqual(expected);
   });
 
   it('handles nested objects', () => {
