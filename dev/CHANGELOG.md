@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.0](https://github.com/piyyy314/adk-js/compare/devtools-v0.4.0...devtools-v0.5.0) (2026-12-02)
+
+
+### Features
+
+* **cli:** enhance prompt labels and API key validation ([#232](https://github.com/piyyy314/adk-js/issues/232)) ([c0ea9df](https://github.com/piyyy314/adk-js/commit/c0ea9df2bb00380e3356190989262b61e50ef985))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @google/adk bumped from ^0.4.0 to ^0.5.0
+
 ## [0.4.0](https://github.com/piyyy314/adk-js/compare/devtools-v0.3.0...devtools-v0.4.0) (2026-12-01)
 
 
