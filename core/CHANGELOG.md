@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/piyyy314/adk-js/compare/adk-v0.4.0...adk-v0.5.0) (2026-12-02)
+
+
+### Miscellaneous Chores
+
+* **adk:** Synchronize adk versions
+
 ## [0.4.0](https://github.com/piyyy314/adk-js/compare/adk-v0.3.0...adk-v0.4.0) (2026-12-01)
 
 
