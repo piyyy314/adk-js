@@ -12,7 +12,10 @@ import {AdkTsApiServer} from '../../test_api_server.js';
 
 const TEST_TIMEOUT = 60000;
 
-describe('A2A: RemoteAgent InputRequired', { timeout: TEST_TIMEOUT }, () => {
+describe(
+  'A2A: RemoteAgent InputRequired',
+  { timeout: TEST_TIMEOUT },
+  () => {
   let server: AdkTsApiServer;
 
   beforeAll(async () => {
