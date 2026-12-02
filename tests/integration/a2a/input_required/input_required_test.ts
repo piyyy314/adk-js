@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {Event as AdkEvent, InMemoryRunner, RemoteA2AAgent} from '@google/adk';
-import {createUserContent} from '@google/genai';
+import { Event as AdkEvent, InMemoryRunner, RemoteA2AAgent } from '@google/adk';
+import { createUserContent } from '@google/genai';
 import * as path from 'node:path';
-import {afterAll, beforeAll, describe, expect, it} from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {AdkTsApiServer} from '../../test_api_server.js';
 
 const TEST_TIMEOUT = 60000;
@@ -210,7 +210,9 @@ describe(
       expect(events2.length).toBeGreaterThanOrEqual(1);
       const finalEvent = events2[events2.length - 1];
       expect(
-        finalEvent.content?.parts?.some((p) => p.text === modelTextTaskComplete),
+        finalEvent.content?.parts?.some(
+          (p) => p.text === modelTextTaskComplete,
+        ),
       ).toBe(true);
     });
   },
