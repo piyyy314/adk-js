@@ -210,7 +210,9 @@ describe(
       expect(events2.length).toBeGreaterThanOrEqual(1);
       const finalEvent = events2[events2.length - 1];
       expect(
-        finalEvent.content?.parts?.some((p) => p.text === modelTextTaskComplete),
+        finalEvent.content?.parts?.some(
+          (p) => p.text === modelTextTaskComplete,
+        ),
       ).toBe(true);
     });
   },
