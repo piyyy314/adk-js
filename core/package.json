@@ -47,7 +47,7 @@
     "@google/genai": "^1.37.0",
     "@mikro-orm/core": "^6.6.10",
     "@mikro-orm/reflection": "^6.6.6",
-    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@opentelemetry/api": "1.9.0",
     "@opentelemetry/api-logs": "^0.205.0",
     "@opentelemetry/exporter-logs-otlp-http": "^0.205.0",
@@ -61,10 +61,10 @@
     "@opentelemetry/sdk-trace-node": "^2.1.0",
     "express": "^4.22.1",
     "google-auth-library": "^10.3.0",
-    "js-yaml": "^4.1.1",
+    "js-yaml": "^4.3.2",
     "lodash-es": "^4.18.1",
     "winston": "^3.19.0",
-    "zod": "^4.2.1",
+    "zod": "^4.6.7",
     "zod-to-json-schema": "^3.25.1"
   },
   "devDependencies": {
@@ -76,7 +76,7 @@
   "peerDependencies": {
     "@mikro-orm/mariadb": "^6.6.6",
     "@mikro-orm/mssql": "^6.6.6",
-    "@mikro-orm/mysql": "^6.6.6",
+    "@mikro-orm/mysql": "^7.2.13",
     "@mikro-orm/postgresql": "^6.6.6",
     "@mikro-orm/sqlite": "^6.6.6"
   }
