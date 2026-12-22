@@ -57,10 +57,15 @@ class LRUCache<K, V> {
  */
 export class LLMRegistry {
   /**
-   * Key is the regex that matches the model name.
-   * Value is the class that implements the model.
+   * Key is the regex or string pattern that matches the model name.
+   * Value is the tuple of compiled RegExp pattern and class that implements the model.
+   * Optimization: Pre-compiling RegExp patterns avoids repeated `new RegExp(...)` creation
+   * during model resolution iterations.
    */
-  private static llmRegistryDict: Map<string | RegExp, BaseLlmType> = new Map();
+  private static llmRegistryDict: Map<
+    string | RegExp,
+    {pattern: RegExp; llmCls: BaseLlmType}
+  > = new Map();
   private static resolveCache = new LRUCache<string, BaseLlmType>(32);
 
   /**
@@ -78,10 +83,18 @@ export class LLMRegistry {
   ) {
     if (LLMRegistry.llmRegistryDict.has(modelNameRegex)) {
       logger.info(
-        `Updating LLM class for ${modelNameRegex} from ${LLMRegistry.llmRegistryDict.get(modelNameRegex)} to ${llmCls}`,
+        `Updating LLM class for ${modelNameRegex} from ${LLMRegistry.llmRegistryDict.get(modelNameRegex)?.llmCls} to ${llmCls}`,
       );
     }
-    LLMRegistry.llmRegistryDict.set(modelNameRegex, llmCls);
+
+    // Pre-compile the RegExp pattern once at registration time.
+    // Replicates Python's `re.fullmatch` by anchoring to start (^) and end ($).
+    const pattern = new RegExp(
+      `^${modelNameRegex instanceof RegExp ? modelNameRegex.source : modelNameRegex}$`,
+      modelNameRegex instanceof RegExp ? modelNameRegex.flags : undefined,
+    );
+
+    LLMRegistry.llmRegistryDict.set(modelNameRegex, {pattern, llmCls});
   }
 
   /**
@@ -110,17 +123,12 @@ export class LLMRegistry {
       return cachedLlm;
     }
 
-    for (const [regex, llmClass] of LLMRegistry.llmRegistryDict.entries()) {
-      // Replicates Python's `re.fullmatch` by anchoring the regex
-      // to the start (^) and end ($) of the string.
-      // TODO - b/425992518: validate it works well.
-      const pattern = new RegExp(
-        `^${regex instanceof RegExp ? regex.source : regex}$`,
-        regex instanceof RegExp ? regex.flags : undefined,
-      );
+    for (const {pattern, llmCls} of LLMRegistry.llmRegistryDict.values()) {
+      // Safeguard against stateful RegExp matching if global/sticky flags are present
+      pattern.lastIndex = 0;
       if (pattern.test(model)) {
-        LLMRegistry.resolveCache.set(model, llmClass);
-        return llmClass;
+        LLMRegistry.resolveCache.set(model, llmCls);
+        return llmCls;
       }
     }
 
